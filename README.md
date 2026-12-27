@@ -1,5 +1,7 @@
 # 南方 Project · 双人 2048
 
+**[打开网页版，立即对弈](https://hjhpku.github.io/nanhouproject.2048/)**　·　[2020 年项目报告](docs/F19-Uniform-2020.pdf)　·　[Zero 训练报告](docs/Zero-Training.md)　·　[新旧对战分析](docs/Duel2048-Strategy.pdf)
+
 北京大学 2020 年课程项目 `nanhouproject.2048`。在一张 4×8 棋盘上，两名玩家轮流落子、移动和合并。把新棋子放进对方半场可以堵住对手，但这枚棋子归对方所有。500 回合结束后，从最高等级开始逐级比较棋子数量。
 
 这个仓库保留了两条路线。**2020 版**用手写估值、候选落点筛选和 Alpha-Beta 剪枝。**Zero** 从随机权重自博弈训练，在 CPU 上用价值网络配合最多三个操作阶段的对抗搜索。两者都能离线运行。
@@ -7,6 +9,10 @@
 [游戏规则](zero/RULES.md) · [2020 最终版](legacy/champion.py) · [Zero 第 500 代权重](zero/artifacts/models/zero-v100/final.npz) · [四页策略报告](docs/Duel2048-Strategy.pdf) · [离线复盘包](docs/replay.zip)
 
 ## 先玩一局
+
+[网页版](https://hjhpku.github.io/nanhouproject.2048/)可挑战 Zero 或 2020 版，也能双人同屏、观看 AI 自动对弈。支持方向键、WASD、触屏滑动、悔棋和本机续局。下载 [单文件版](https://github.com/hjhpku/nanhouproject.2048/raw/refs/heads/master/web/index.html) 后可离线打开。模型随页面在本机运行。
+
+### Python 桌面版
 
 使用 Python 3.10 或更高版本。在仓库根目录运行以下命令，预训练权重已经随仓库提供。
 
@@ -21,10 +27,11 @@ python -B zero/tools/play.py
 
 | 目录 | 内容 |
 | --- | --- |
+| [web/](web/README.md) | 网页游戏、两代 AI 的 JavaScript 移植与离线构建工具 |
 | [legacy/](legacy/README.md) | 原仓库五个早期版本、后续迭代、2020 年 6 月 1 日定稿和历史离线工具 |
 | [zero/](zero/README.md) | 自博弈训练、C++ 模拟器、三代权重、NumPy 推理、人机对战、测试与训练曲线 |
 | [arena/](arena/README.md) | 两代 AI 换边赛、双裁判校验、中盘交接实验、离线复盘生成器及本次评测数据 |
-| [docs/](docs/README.md) | 四页对战分析、全局统计图、可直接解压打开的 128 局复盘 |
+| [docs/](docs/README.md) | 2020 年项目报告、Zero 训练报告、四页对战分析、全局统计图和 128 局复盘 |
 
 原仓库根目录的五份 `player v_*.py` 已原样移到 [legacy/early/](legacy/early/)。历史版本沿用当年的接口。对战工具默认加载 [legacy/champion.py](legacy/champion.py) 与 Zero 第 500 代。
 

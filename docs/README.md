@@ -1,4 +1,10 @@
-# 对战与复盘
+# 项目报告与对战复盘
+
+- [F19 Uniform 组 · 数据结构与算法课程实习作业报告](F19-Uniform-2020.pdf)（2020 年 6 月 9 日，19 页）。取自原项目归档的 `F19-Uniform/F19-Uniform/F19-Uniform.pdf`，原文和署名保留。内容包括算法、程序结构、比赛与典型战局、团队分工和总结。
+- [Zero 自博弈训练与独立评测](Zero-Training.md)。包括单张 V100 从零训练、模型选型、独立评测和复现方式。
+- [双人 2048 在线对弈](https://hjhpku.github.io/nanhouproject.2048/) · [网页端实现说明](../web/README.md)
+
+## 实战资料
 
 [策略总结 PDF](Duel2048-Strategy.pdf) · [128 局全局分析图](system-analysis.png) · [离线复盘包](replay.zip)
 

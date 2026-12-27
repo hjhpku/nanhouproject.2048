@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7ee">
+<meta name="description" content="在 4×8 棋盘上和 Zero、2020 版 AI 或身边的朋友对弈。无需注册，离线运行。">
+<title>2048 双人对弈 · 南方 Project</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect fill='%23107f6c' width='40' height='40' rx='10'/%3E%3Cpath fill='%23ffd576' d='M23 3 8 22h10l-2 15 16-20H21z'/%3E%3C/svg%3E">
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<!--__ART__-->
+<header class="top"><div class="nav">
+<div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>2048</b><span>双人对弈</span></div>
+<nav>
+<button id="rulesBtn"><svg><use href="#i-book"/></svg>玩法说明</button>
+<button id="audioBtn" class="icon-only" aria-label="静音" title="静音"><svg><use href="#i-sound"/></svg></button>
+</nav>
+</div></header>
+<main class="table" data-state="ready">
+<div class="players">
+<div class="profile left">
+<svg class="pet" aria-hidden="true"><use href="#i-cat"/></svg>
+<div><div class="who"><b id="nameA">你</b><small>先手</small></div><div class="meta" id="metaA">左侧领地</div></div>
+</div>
+<div class="versus" id="mid"><svg viewBox="0 0 85 70" aria-hidden="true"><path fill="#ffd15f" d="m53 0-38 41h21l-5 29 37-41H48z"/></svg><strong>VS</strong></div>
+<div id="counter" hidden><strong>第 <b id="round">1</b> 回合</strong><div id="phase"></div></div>
+<div class="profile right">
+<svg class="pet" aria-hidden="true"><use href="#i-bot"/></svg>
+<div><div class="who"><b id="nameB">Zero</b><small>后手</small></div><div class="meta" id="metaB">右侧领地</div></div>
+</div>
+</div>
+<div class="tray"><div id="board" role="group" aria-label="四行八列棋盘"></div></div>
+<div id="home">
+<div id="previewNote">实战盘面预览<span></span>新对局从空盘开始</div>
+<div class="setup">
+<label class="select field"><svg><use href="#i-joy"/></svg><select aria-label="对战模式" id="mode"><option value="zero">挑战 Zero</option><option value="legacy">挑战 2020 版</option><option value="local">双人同屏</option><option value="watch">AI 自动对战</option></select><svg class="chev"><use href="#i-chevron"/></svg></label>
+<button class="field" id="swap"><svg><use href="#i-swap"/></svg><span>我方先手</span></button>
+<button class="primary" id="start"><svg><use href="#i-play"/></svg>开始对局</button>
+</div>
+<div id="resumeList" hidden><button class="text" id="resume">继续上次对局</button></div>
+</div>
+<div id="play" hidden>
+<div id="status" role="status" aria-live="polite"></div>
+<div class="actions">
+<button id="undo" class="field"><svg><use href="#i-undo"/></svg>悔棋</button>
+<div id="pad"><button data-move="2" aria-label="向左"></button><button data-move="0" aria-label="向上"></button><button data-move="1" aria-label="向下"></button><button data-move="3" aria-label="向右"></button></div>
+<button id="own" class="primary">放在己方</button>
+<div id="spectate" hidden><button id="speed" class="field">1×</button><button id="toggle" class="field">暂停</button></div>
+<button id="menu" class="field"><svg><use href="#i-menu"/></svg>菜单</button>
+</div>
+<div id="detail"></div>
+</div></main>
+<footer>
+<span>南方 Project</span><i></i>
+<a id="reportLink" href="https://github.com/hjhpku/nanhouproject.2048/blob/master/docs/F19-Uniform-2020.pdf" target="_blank" rel="noopener">项目报告</a><i></i>
+<a href="https://github.com/hjhpku/nanhouproject.2048" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+</footer>
+<dialog id="sheet" aria-labelledby="dialogTitle"><div class="inside">
+<button class="icon-only" id="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+<h2 id="dialogTitle"></h2><div id="content"></div>
+</div></dialog>
+<noscript>请启用 JavaScript 以运行此游戏。</noscript>
+<script>/*__RULES__*/</script>
+<script type="text/plain" id="aiCode">/*__WORKER__*/</script>
+<script>/*__APP__*/</script>
+</body></html>

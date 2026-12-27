@@ -1,0 +1,15 @@
+# Do not normalize files whose SHA256 was frozen before publication.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.zip binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.npz binary
+legacy/**/*.py -text !eol
+zero/src/** -text !eol
+arena/official.py -text !eol
+arena/*/spec.json -text !eol
+arena/*/results.csv -text !eol
+arena/*/summary.json -text !eol

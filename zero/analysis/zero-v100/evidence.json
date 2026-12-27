@@ -1,0 +1,273 @@
+{
+  "training": {
+    "generations": 500,
+    "games": 512000,
+    "active": 678054097,
+    "choices": 600863059,
+    "candidates": 3171412812,
+    "steps": 165296,
+    "A_wins": 250272,
+    "draws": 56,
+    "B_wins": 261672,
+    "hardware": "single NVIDIA Tesla V100-SXM2-32GB",
+    "recorded_total_wall_seconds": 3179.3874509334564,
+    "torch": "2.7.1+cu126",
+    "numpy": "2.2.5",
+    "deploy_generation": 500,
+    "deploy_profile": "gain"
+  },
+  "evaluation": {
+    "configuration": {
+      "seed_start": 910000000,
+      "pairs_per_opponent": 32,
+      "workers": 4,
+      "choose_budget_seconds_per_side": 5.0,
+      "plies_per_game": 2000,
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 1763392189,
+      "random_player_seed_offset": 761655096,
+      "clock": "wall time across choose calls only, assessed on return or exception",
+      "peak_memory": "lifetime process high-water mark including both players and referee",
+      "python": "3.12.6",
+      "numpy": "2.1.1",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      }
+    },
+    "inputs": {
+      "weights_final": {
+        "path": "artifacts/models/zero-v100/final.npz",
+        "sha256": "beeea9a7fece6b37374b4b52137a38afb66e8340943969af4ad8d7e0fd16bc80"
+      },
+      "weights_early": {
+        "path": "artifacts/models/zero-v100/early.npz",
+        "sha256": "0cd8af31794a26824e0281f7687034be8f43230708ae9596cc6cf14af272ea89"
+      },
+      "weights_middle": {
+        "path": "artifacts/models/zero-v100/middle.npz",
+        "sha256": "6e1d2c95e5a805ccd613f9d596ed8a57a60e96c13d44485ae42192e300e6a37f"
+      },
+      "arena": {
+        "path": "tools/arena.py",
+        "sha256": "7f62dc8e845162f17c0be0f2d6e5d94f9ea0dfe9c0d076a1fc7a85a2be99a68e"
+      },
+      "rules": {
+        "path": "RULES.md",
+        "sha256": "882435a333d8e4a7b738408f698fab876228346adefac2da7c9fccd28353a60c"
+      },
+      "duel": {
+        "path": "src/duel.py",
+        "sha256": "b4940ed218e23f4bf9ba9243e399c164b765a7c6527400aea5c1c97d12f61483"
+      },
+      "player": {
+        "path": "src/player.py",
+        "sha256": "a31894f2a4c44be57facbde90f78b6d7059813b2a6ef76bdd782a7e41af7eee2"
+      }
+    },
+    "games": 192,
+    "evaluation_wall_seconds": 105.87795350002125,
+    "by_opponent": {
+      "random": {
+        "games": 64,
+        "completed_games": 64,
+        "wdl": {
+          "wins": 64,
+          "draws": 0,
+          "losses": 0
+        },
+        "faults": {
+          "final": {
+            "illegal": 0,
+            "exception": 0,
+            "timeout": 0
+          },
+          "opponent": {
+            "illegal": 0,
+            "exception": 0,
+            "timeout": 0
+          }
+        },
+        "choose_seconds": {
+          "final": {
+            "min": 0.698113,
+            "mean": 1.2824607937499999,
+            "median": 1.2605127999999999,
+            "max": 2.6549443
+          },
+          "opponent": {
+            "min": 0.0116585,
+            "mean": 0.0165654515625,
+            "median": 0.016815200000000002,
+            "max": 0.0293763
+          }
+        },
+        "plies": {
+          "min": 2000,
+          "mean": 2000,
+          "median": 2000.0,
+          "max": 2000
+        },
+        "peak_worker_bytes": 300871680,
+        "by_final_side_wdl": {
+          "A": {
+            "wins": 32,
+            "draws": 0,
+            "losses": 0
+          },
+          "B": {
+            "wins": 32,
+            "draws": 0,
+            "losses": 0
+          }
+        },
+        "pair_score_counts": {
+          "1.0": 32
+        },
+        "paired_score": {
+          "mean": 1.0,
+          "bootstrap_95_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "early": {
+        "games": 64,
+        "completed_games": 64,
+        "wdl": {
+          "wins": 62,
+          "draws": 0,
+          "losses": 2
+        },
+        "faults": {
+          "final": {
+            "illegal": 0,
+            "exception": 0,
+            "timeout": 0
+          },
+          "opponent": {
+            "illegal": 0,
+            "exception": 0,
+            "timeout": 0
+          }
+        },
+        "choose_seconds": {
+          "final": {
+            "min": 0.6945473,
+            "mean": 1.3137168765625,
+            "median": 1.2675421999999998,
+            "max": 2.5827372
+          },
+          "opponent": {
+            "min": 0.5530698,
+            "mean": 1.168943925,
+            "median": 1.11183555,
+            "max": 2.1978666
+          }
+        },
+        "plies": {
+          "min": 2000,
+          "mean": 2000,
+          "median": 2000.0,
+          "max": 2000
+        },
+        "peak_worker_bytes": 300871680,
+        "by_final_side_wdl": {
+          "A": {
+            "wins": 31,
+            "draws": 0,
+            "losses": 1
+          },
+          "B": {
+            "wins": 31,
+            "draws": 0,
+            "losses": 1
+          }
+        },
+        "pair_score_counts": {
+          "0.5": 2,
+          "1.0": 30
+        },
+        "paired_score": {
+          "mean": 0.96875,
+          "bootstrap_95_ci": [
+            0.921875,
+            1.0
+          ]
+        }
+      },
+      "middle": {
+        "games": 64,
+        "completed_games": 64,
+        "wdl": {
+          "wins": 46,
+          "draws": 0,
+          "losses": 18
+        },
+        "faults": {
+          "final": {
+            "illegal": 0,
+            "exception": 0,
+            "timeout": 0
+          },
+          "opponent": {
+            "illegal": 0,
+            "exception": 0,
+            "timeout": 0
+          }
+        },
+        "choose_seconds": {
+          "final": {
+            "min": 0.5508939,
+            "mean": 1.4199144796875,
+            "median": 1.393446,
+            "max": 2.9094927
+          },
+          "opponent": {
+            "min": 0.4141944,
+            "mean": 1.103654953125,
+            "median": 1.0260682,
+            "max": 2.4692541
+          }
+        },
+        "plies": {
+          "min": 2000,
+          "mean": 2000,
+          "median": 2000.0,
+          "max": 2000
+        },
+        "peak_worker_bytes": 300871680,
+        "by_final_side_wdl": {
+          "A": {
+            "wins": 21,
+            "draws": 0,
+            "losses": 11
+          },
+          "B": {
+            "wins": 25,
+            "draws": 0,
+            "losses": 7
+          }
+        },
+        "pair_score_counts": {
+          "0.0": 4,
+          "0.5": 10,
+          "1.0": 18
+        },
+        "paired_score": {
+          "mean": 0.71875,
+          "bootstrap_95_ci": [
+            0.59375,
+            0.828125
+          ]
+        }
+      }
+    }
+  }
+}

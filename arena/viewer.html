@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2048 对战复盘 · Zero × 2020</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#172f37;font:15px/1.5 "Segoe UI","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:24px}header,nav,.row,.players,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.topline,small{font-size:13px;color:#506568}.topline{letter-spacing:2px;font-weight:700}h1{font-size:clamp(22px,3.1vw,35px);margin:4px 0 8px;letter-spacing:-1px}
+header{margin-bottom:18px}.score{text-align:right;font-size:14px}.score b{display:block;font-size:31px;line-height:1.2}
+section,aside{background:white;border:1px solid #dce4e2;border-radius:15px;padding:20px;min-width:0}
+nav{margin-bottom:16px}button,select{background:#fff;color:#16393f;padding:9px 12px;border:1px solid #cad7d5;border-radius:7px;font:inherit;cursor:pointer}
+button:hover,button:focus-visible,select:hover{background:#e2eeed}button:disabled{opacity:.4;cursor:default}nav select{max-width:100%;flex-grow:1}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(264px,1fr);gap:16px}.board{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:14px 0;background:linear-gradient(to right,#cddcda 49.6%,#fff 49.6%,#fff 50.4%,#cddcda 50.4%);border-radius:10px;padding:6px}
+.cell{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-size:clamp(12px,2vw,24px);font-weight:700;color:#fff}
+.ink{color:#00746c}.rust{color:#a9421f}.players strong{display:block;font-size:17px}.players>div+div{text-align:right}
+input{width:100%;margin:12px 0;accent-color:#00746c}h2{font-size:18px;margin:0 0 6px}.note{margin:14px 0 0;font-size:14px;line-height:1.7;color:#475c61}.row strong{font-size:16px}
+hr{border:none;border-bottom:1px solid #dbe4e3;margin:18px 0}.bar{display:flex;align-items:center;margin:8px 0;font-size:13px;gap:10px}.bar span{width:48px;text-align:right}.bar i{height:12px;display:block;border-radius:3px;flex-grow:1}.bar b{min-width:22px}
+.stats{display:grid;grid-template-columns:1fr auto auto;gap:9px;font-size:14px}.stats b,.stats em{text-align:right;font-style:normal}
+footer{font-size:13px;color:#52686a;margin:15px 0}.controls{display:flex;gap:5px;justify-content:space-between}.controls button{padding:6px 10px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}main{padding:12px}.cell{font-size:clamp(12px,3.2vw,24px)}section,aside{padding:14px}.board{gap:3px}.controls button{padding:6px;font-size:13px}.score{text-align:left}}
+</style></head>
+<body><main>
+<header><div><div class="topline">2048　/　跨代对战复盘</div><h1><span class="ink">Zero · 500 代</span>　×　<span class="rust">2020 · 最终版</span></h1><small id="meta"></small></div><div class="score"><b id="sum"></b><span id="win-rate"></span></div></header>
+<nav><select id="pick" aria-label="选择对局"></select><button id="switch">同种子换边</button><button id="loss">下一局旧版胜</button></nav>
+<div class="grid"><section>
+<div class="players"><div id="left"></div><div id="right"></div></div>
+<div class="board" id="board"></div>
+<div class="row"><strong id="round"></strong><span id="act"></span></div>
+<input type="range" min="0" max="2000" id="slider" aria-label="局面进度" value="400">
+<div class="controls"><button id="home">开局</button><button id="back">−1 回合</button><button id="prev">上一步</button><button id="next">下一步</button><button id="forward">+1 回合</button><button id="end">终局</button></div>
+<div class="note" id="status"></div>
+<p class="note">棋子颜色表示归属，左半场属先手，右半场属后手。方向键逐步回看，按住 Shift 每次走一回合。空格按所在半场着色。</p>
+</section><aside>
+<h2>每个时点，有几局暂时领先？</h2><small>按当时的棋子等级逐级比较。每个时点统计已走到该回合的对局。</small>
+<div id="bars"></div>
+<p class="note">绿为 Zero 领先，橙为旧版领先，灰为平手。</p>
+<hr><h2>活动空间与用时</h2>
+<div class="stats"><span>每局平均</span><b class="ink">Zero</b><b class="rust">旧版</b>
+<span>仅本方无法移动</span><em id="skip-zero"></em><em id="skip-old"></em>
+<span>己方满格被迫外放</span><em id="away-zero"></em><em id="away-old"></em>
+<span>双方计时各自累计</span><em id="time-zero"></em><em id="time-old"></em></div>
+<p class="note">无法移动的统计排除了双方都无法移动的回合。</p>
+</aside></div>
+<footer>画面来自逐步记录的盘面，无需加载模型。计时含每局初始化，裁判另计。</footer></main>
+<script>
+const games=__GAMES__, info=__STATS__, $=x=>document.getElementById(x);
+const nm=['Zero','2020'],cls=['ink','rust'],colors=[169,16],holder=$('pick');
+const [wins,draws,losses]=info.zero_WDL;
+const verdict=result=>result===0?'平局':nm[+(result<0)]+' 胜';
+$('meta').textContent=info.seeds+' 组同序列换边　·　'+games.length+' 局　·　每方每局 5 秒';
+$('sum').textContent=wins+' 胜　'+draws+' 和　'+losses+' 负';
+$('win-rate').textContent='Zero 胜率 '+(100*wins/games.length).toFixed(2)+'%';
+$('loss').disabled=losses===0;
+for (const player of ['zero','old']){
+ $('skip-'+player).textContent=info[player].mean_only_skip.toFixed(1)+' 轮';
+ $('away-'+player).textContent=(info[player].forced_away/games.length).toFixed(1)+' 次';
+ $('time-'+player).textContent=info[player].seconds.toFixed(2)+' 秒';
+}
+games.forEach((g,i)=>holder.add(new Option('种子 '+g.seed+'　·　Zero '+(g.side==='A'?'先手':'后手')+'　·　'+verdict(g.result),i)));
+for(let r of [50,100,150,200,250,300,400,500]){
+ if(!info.timeline[r])continue;
+ let [w,d,l]=info.timeline[r].lead_tie_trail;
+ let total=w+d+l,a=100*w/total,b=100*(w+d)/total;
+ $('bars').innerHTML+='<div class="bar"><span>'+r+' 轮</span><i style="background:linear-gradient(to right,#087d72 '+a+'%,#c7cfce '+a+'% '+b+'%,#be572f '+b+'%)"></i><b class="ink">'+w+'</b><b class="rust">'+l+'</b></div>';
+}
+let k=0,t=400;
+function show(n){
+ const g=games[k],left=+(g.side==='B'),z=left?-1:1;
+ t=Math.max(0,Math.min(g.actions.length,n));
+ $('slider').max=g.actions.length;$('slider').value=t;holder.value=k;
+ let tiles=[[],[]],view='';
+ for(let i=0;i<32;i++){
+  let v=g.frames.charCodeAt(t*32+i)-75,bot=+(v*z<0),value=2**Math.abs(v);
+  if(v)tiles[bot].push(value);
+  let shade='hsl('+colors[bot]+' 62% '+(42-2.25*Math.abs(v))+'%)';
+  view+='<div class="cell" style="background:'+(v?shade:((+(i%8>=4)^left)?'#faece5':'#e4f3ef'))+'">'+(v?value:'')+'</div>';
+ }
+ $('board').innerHTML=view;
+ for(let i=0;i<2;i++){
+  let j=i^left;tiles[j].sort((a,b)=>b-a);
+  $(i?'right':'left').innerHTML='<strong class="'+cls[j]+'">'+nm[j]+' · '+(i?'后手':'先手')+'</strong><small>最大 '+(tiles[j][0]||0)+'　总值 '+tiles[j].reduce((a,b)=>a+b,0)+'</small>';
+ }
+ let d=0;
+ for(let i=0;i<32&&!d;i++)d=(tiles[0][i]||0)-(tiles[1][i]||0);
+ let last=(t-1)%4,a=g.actions[t-1];
+ $('round').textContent=t?'第 '+Math.ceil(t/4)+' / 500 回合　'+(last+1)+'/4':'空盘';
+ $('act').textContent=t?nm[(last%2)^left]+'　'+(a<0?'跳过'+(last<2?'落子':'移动'):last<2?'落子　'+(1+(a>>3))+' 行 '+(1+(a%8))+' 列':'移动　'+['↑','↓','←','→'][a]):'尚未落子';
+ $('status').textContent='此刻结算　'+(d?nm[+(d<0)]+' 领先':'平手')+'　·　实际终局　'+verdict(g.result)+(g.fault?'（判负）':'')+'。全局用时 Zero '+g.times[0].toFixed(2)+' 秒，旧版 '+g.times[1].toFixed(2)+' 秒。';
+}
+holder.onchange=()=>{k=+holder.value;show(t)};
+$('switch').onclick=()=>{k^=1;show(t)};
+$('loss').onclick=()=>{do{k=(k+1)%games.length}while(games[k].result>=0);show(t)};
+$('slider').oninput=e=>show(+e.target.value);
+for(let [id,step] of Object.entries({home:-2000,back:-4,prev:-1,next:1,forward:4,end:2000}))$(id).onclick=()=>show(t+step);
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)&&e.target.tagName!='SELECT'){e.preventDefault();show(t+(e.shiftKey?4:1)*(e.key==='ArrowLeft'?-1:1))}});
+show(t);
+</script></body></html>

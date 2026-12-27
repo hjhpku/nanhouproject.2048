@@ -1,0 +1,2 @@
+# CPU play, matches and replay. Optional plotting and training packages are documented separately.
+numpy>=1.23

@@ -1,0 +1,38 @@
+{
+  "train_seed": 20481227,
+  "dev_seed": 620000000,
+  "test_seed_start": 910000000,
+  "pairs_final": 32,
+  "episodes": 1024,
+  "minibatch": 4096,
+  "replay_generations": 3,
+  "updates_max": 448,
+  "lr": 0.0016,
+  "lr_end": 0.00023,
+  "ema_per_update": 0.993,
+  "grad_clip": 1.5,
+  "hidden": [
+    192,
+    96,
+    128,
+    64
+  ],
+  "heads": 8,
+  "save_interval": 80,
+  "curve_every": 1,
+  "early_generation": 1,
+  "mid_seconds": 1500,
+  "challenge_every_seconds": 335,
+  "dev_pairs": 96,
+  "selection_seconds": 170,
+  "release_margin": 30,
+  "phase_count": 2000,
+  "profiles": [
+    "blend",
+    "space",
+    "finish",
+    "gain"
+  ],
+  "layout_budget_seconds": 8,
+  "comment": "Single-window self-play from empty games. Final holdout is used only by tools/arena.py after freeze. Only own generated sequences are used for learning."
+}

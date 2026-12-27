@@ -1,0 +1,216 @@
+{
+  "seeds": 64,
+  "zero_WDL": [
+    87,
+    0,
+    41
+  ],
+  "zero_as_A": [
+    40,
+    0,
+    24
+  ],
+  "zero_as_B": [
+    47,
+    0,
+    17
+  ],
+  "paired_counts": {
+    "1/1": 31,
+    "-1/-1": 8,
+    "-1/1": 16,
+    "1/-1": 9
+  },
+  "score": 0.6796875,
+  "ci_95": [
+    0.59375,
+    0.765625
+  ],
+  "phases": 256000,
+  "faults": {},
+  "zero": {
+    "seconds": 1.7117457859375,
+    "p95": 2.43263595,
+    "longest": 2.748868,
+    "mean_setup": 0.3747978203125,
+    "away": 7354,
+    "placement_choices": 39633,
+    "away_rate": 0.18555244367067847,
+    "forced_away": 2984,
+    "all_gifts": 10338,
+    "mean_only_skip": 19.1953125,
+    "mean_first250": 1.9296875,
+    "avg_spawn": 956.359375,
+    "avg_capture_mass": 104.734375,
+    "mean_skipped_moves": 100.390625,
+    "top": {
+      "1024": 13,
+      "512": 65,
+      "256": 42,
+      "128": 8
+    }
+  },
+  "old": {
+    "seconds": 1.61876076484375,
+    "p95": 4.101188475000001,
+    "longest": 4.3900907,
+    "mean_setup": 0.00036611328125,
+    "away": 9784,
+    "placement_choices": 39105,
+    "away_rate": 0.2501981843753996,
+    "forced_away": 10171,
+    "all_gifts": 19955,
+    "mean_only_skip": 85.140625,
+    "mean_first250": 21.3125,
+    "avg_spawn": 669.453125,
+    "avg_capture_mass": 140.90625,
+    "mean_skipped_moves": 166.3359375,
+    "top": {
+      "512": 52,
+      "256": 52,
+      "128": 19,
+      "1024": 5
+    }
+  },
+  "timeline": {
+    "25": {
+      "lead_tie_trail": [
+        31,
+        12,
+        85
+      ],
+      "mean_material_delta": -7.59375,
+      "median_material_delta": -4.0,
+      "lead_lost": 11,
+      "trail_won": 58
+    },
+    "50": {
+      "lead_tie_trail": [
+        34,
+        4,
+        90
+      ],
+      "mean_material_delta": -15.84375,
+      "median_material_delta": -12.0,
+      "lead_lost": 13,
+      "trail_won": 64
+    },
+    "100": {
+      "lead_tie_trail": [
+        23,
+        0,
+        105
+      ],
+      "mean_material_delta": -33.03125,
+      "median_material_delta": -24.0,
+      "lead_lost": 12,
+      "trail_won": 76
+    },
+    "150": {
+      "lead_tie_trail": [
+        30,
+        0,
+        98
+      ],
+      "mean_material_delta": -36.703125,
+      "median_material_delta": -30.0,
+      "lead_lost": 8,
+      "trail_won": 65
+    },
+    "200": {
+      "lead_tie_trail": [
+        52,
+        1,
+        75
+      ],
+      "mean_material_delta": 4.671875,
+      "median_material_delta": -4.0,
+      "lead_lost": 13,
+      "trail_won": 47
+    },
+    "250": {
+      "lead_tie_trail": [
+        69,
+        0,
+        59
+      ],
+      "mean_material_delta": 47.421875,
+      "median_material_delta": 14.0,
+      "lead_lost": 14,
+      "trail_won": 32
+    },
+    "300": {
+      "lead_tie_trail": [
+        80,
+        0,
+        48
+      ],
+      "mean_material_delta": 90.5,
+      "median_material_delta": 70.0,
+      "lead_lost": 9,
+      "trail_won": 16
+    },
+    "350": {
+      "lead_tie_trail": [
+        79,
+        0,
+        49
+      ],
+      "mean_material_delta": 130.703125,
+      "median_material_delta": 112.0,
+      "lead_lost": 6,
+      "trail_won": 14
+    },
+    "400": {
+      "lead_tie_trail": [
+        85,
+        0,
+        43
+      ],
+      "mean_material_delta": 166.96875,
+      "median_material_delta": 124.0,
+      "lead_lost": 6,
+      "trail_won": 8
+    },
+    "450": {
+      "lead_tie_trail": [
+        88,
+        0,
+        40
+      ],
+      "mean_material_delta": 197.515625,
+      "median_material_delta": 169.0,
+      "lead_lost": 4,
+      "trail_won": 3
+    },
+    "500": {
+      "lead_tie_trail": [
+        87,
+        0,
+        41
+      ],
+      "mean_material_delta": 214.5625,
+      "median_material_delta": 172.0,
+      "lead_lost": 0,
+      "trail_won": 0
+    }
+  },
+  "locked_both": 80,
+  "locked_by_450": 59,
+  "first_move_stop": {
+    "old:1": 39,
+    "zero:1": 1,
+    "zero:-1": 7,
+    "old:-1": 3
+  },
+  "locked_wdl": [
+    58,
+    0,
+    22
+  ],
+  "same_max": [
+    44,
+    0,
+    25
+  ]
+}

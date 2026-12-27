@@ -1,0 +1,21 @@
+{
+  "folder": "paired",
+  "start": 973161000,
+  "pairs": 64,
+  "workers": 4,
+  "sources": {
+    "champion.py": "25823d75b2b4d50b406e449f76111f1b9fbdf691ae8611dd6b920437bb8e9b7e",
+    "duel.py": "b4940ed218e23f4bf9ba9243e399c164b765a7c6527400aea5c1c97d12f61483",
+    "features.py": "253e82f29425f7670a0838f5e40b668ff8dc2a18e4ef45c4eff28a606c33d74b",
+    "final.npz": "beeea9a7fece6b37374b4b52137a38afb66e8340943969af4ad8d7e0fd16bc80",
+    "official.py": "61785ae5bae770abe33d2bce975bdb3859a7542f748aad42f9d4c58d96ed606b",
+    "player.py": "a31894f2a4c44be57facbde90f78b6d7059813b2a6ef76bdd782a7e41af7eee2"
+  },
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "numpy": "2.1.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "runner": "c27f744f39225fd7b1f1c2326243ab0050e94cd7a0096dfde5817ff88b765237",
+  "time_limit_ns": 5000000000,
+  "includes_setup": true,
+  "start_utc": "2026-12-27T13:55:20Z"
+}
